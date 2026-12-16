@@ -60,6 +60,7 @@ const nav = [{ key: 'home', label: 'Top', href: url('/') }, ...DESK_ORDER.map((d
       <nav class="sections" aria-label="Sections">
         {nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
       </nav>
+      <a class="mast-follow" href={SITE.instagram} target="_blank" rel="noopener">📸 Follow</a>
     </div>
     <nav class="chips-nav" aria-label="Sections">
       {nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
@@ -67,8 +68,8 @@ const nav = [{ key: 'home', label: 'Top', href: url('/') }, ...DESK_ORDER.map((d
   </header>
 
   {ticker && (
-    <div class="tape" aria-label="Latest headlines"><div class="run" data-loop>
-      {latest.map((s, i) => <a href={storyUrl(s)}>{i === 0 && <span class="lbl">FRESH</span>}{s.data.title}</a>)}
+    <div class="tape" aria-label="Latest headlines"><span class="tape-lbl"><i class="dot-live"></i>LATEST</span><div class="run" data-loop>
+      {latest.map((s) => <a href={storyUrl(s)}>{s.data.title}</a>)}
     </div></div>
   )}
 

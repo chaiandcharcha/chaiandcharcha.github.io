@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import StoryCard from '../components/StoryCard.astro';
 import Charcha from '../components/Charcha.astro';
 import ContactSection from '../components/ContactSection.astro';
-import { SITE, DESKS, DESK_ORDER, getStories, storyUrl, deskUrl, url, markTitle, fmtLong, type DeskKey } from '../lib/site';
+import { SITE, DESKS, DESK_ORDER, getStories, storyUrl, deskUrl, url, markTitle, fmtLong, fmtDate, type DeskKey } from '../lib/site';
 
 const stories = await getStories();
 const [lead, ...rest] = stories;
@@ -22,17 +22,30 @@ const leadDesk = DESKS[lead.data.desk];
 ---
 <Layout active="home" image={og.src}>
   <!-- desk story circles -->
-  <section class="desk-stories" aria-label="On the desks today"><div class="wrap">
-    <span class="ds-label">On the desks today</span>
-    <div class="ds-row">
-      {DESK_ORDER.map((d) => newest[d] && (
-        <a class:list={['ds', { new: newest[d]!.data.date.valueOf() >= freshCutoff }]} href={deskUrl(d)}>
-          <span class="ring"><Image src={newest[d]!.data.cover} alt="" width={180} height={180} /><span class="ds-badge" aria-hidden="true">{DESKS[d].emoji}</span>{newest[d]!.data.date.valueOf() >= freshCutoff && <span class="ds-new">NEW</span>}</span><b>{DESKS[d].name}</b>
-        </a>
-      ))}
-      <a class="ds ds-ink ds-charcha" href="#charcha"><span class="ring"><span class="ds-ic">💬</span></span><b>Charcha</b></a>
-      <a class="ds ds-ink ds-all" href={url('/stories/')}><span class="ring"><span class="ds-ic">🗂️</span></span><b>All stories</b></a>
+  <section class="desk-stories" aria-label="On the desks today"><div class="wrap ds-wrap">
+    <div class="ds-main">
+      <span class="ds-label">On the desks today</span>
+      <div class="ds-row">
+        {DESK_ORDER.map((d) => newest[d] && (
+          <a class:list={['ds', { new: newest[d]!.data.date.valueOf() >= freshCutoff }]} href={deskUrl(d)}>
+            <span class="ring"><Image src={newest[d]!.data.cover} alt="" width={180} height={180} /><span class="ds-badge" aria-hidden="true">{DESKS[d].emoji}</span>{newest[d]!.data.date.valueOf() >= freshCutoff && <span class="ds-new">NEW</span>}</span><b>{DESKS[d].name}</b>
+            <small class="ds-time"><time datetime={newest[d]!.data.date.toISOString()} data-ago>{fmtDate(newest[d]!.data.date)}</time></small>
+            <span class="ds-tip" aria-hidden="true">{newest[d]!.data.title}</span>
+          </a>
+        ))}
+        <a class="ds ds-ink ds-charcha" href="#charcha"><span class="ring"><span class="ds-ic">💬</span></span><b>Charcha</b><small class="ds-time">Vote now</small></a>
+        <a class="ds ds-ink ds-all" href={url('/stories/')}><span class="ring"><span class="ds-ic">🗂️</span></span><b>All stories</b><small class="ds-time">{stories.length} cups</small></a>
+      </div>
     </div>
+    <aside class="today-card" data-todaycups={JSON.stringify(stories.slice(0, 12).map((s) => ({ t: s.data.date.toISOString(), u: storyUrl(s), h: s.data.title })))}>
+      <span class="kicker">Today's cups</span>
+      <ol class="tc-list">
+        <li data-slot-row="9"><span class="tc-ic">☀️</span><span><b>9 AM · News</b><small>Brewing…</small></span><i class="tc-st">⏳</i></li>
+        <li data-slot-row="13"><span class="tc-ic">🍵</span><span><b>1 PM · Explainer</b><small>Brewing…</small></span><i class="tc-st">⏳</i></li>
+        <li data-slot-row="19"><span class="tc-ic">⚽</span><span><b>7 PM · Sport</b><small>Brewing…</small></span><i class="tc-st">⏳</i></li>
+      </ol>
+      <a class="more" href={SITE.instagram} target="_blank" rel="noopener">First on Instagram →</a>
+    </aside>
   </div></section>
 
   <!-- lead story -->

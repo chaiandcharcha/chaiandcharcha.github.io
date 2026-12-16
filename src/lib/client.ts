@@ -54,6 +54,40 @@ function relativeTimes() {
   });
 }
 
+function agoLabels() {
+  document.querySelectorAll<HTMLTimeElement>('time[data-ago]').forEach((t) => {
+    const h = (Date.now() - new Date(t.dateTime).valueOf()) / 3600e3;
+    if (h < 0) return;
+    t.textContent = h < 1 ? 'Just now' : h < 24 ? `${Math.round(h)}h ago` : h < 48 ? 'Yesterday' : h < 24 * 7 ? `${Math.floor(h / 24)} days ago` : t.textContent;
+  });
+}
+
+// "Today's cups": ticks a slot when a story from today (Bahrain time) is on the site
+function todayCups() {
+  const box = document.querySelector<HTMLElement>('[data-todaycups]');
+  if (!box) return;
+  const items: { t: string; u: string; h: string }[] = JSON.parse(box.dataset.todaycups!);
+  const bh = (d: Date) => new Date(d.valueOf() + 3 * 3600e3); // Bahrain clock in UTC fields
+  const now = bh(new Date());
+  const day = now.toISOString().slice(0, 10);
+  const hourNow = now.getUTCHours() + now.getUTCMinutes() / 60;
+  const windows: Record<string, [number, number]> = { '9': [0, 13], '13': [13, 19], '19': [19, 24] };
+  box.querySelectorAll<HTMLElement>('[data-slot-row]').forEach((li) => {
+    const slot = +li.dataset.slotRow!;
+    const [a, b] = windows[String(slot)];
+    const hit = items.find((s) => { const d = bh(new Date(s.t)); const h = d.getUTCHours(); return d.toISOString().slice(0, 10) === day && h >= a && h < b; });
+    const small = li.querySelector('small')!, st = li.querySelector('.tc-st')!;
+    if (hit) {
+      li.classList.add('done'); st.textContent = '✅';
+      small.innerHTML = `<a href="${hit.u}">${hit.h.replace(/</g, '&lt;')}</a>`;
+    } else if (hourNow < slot) {
+      li.classList.add('soon'); small.textContent = `Pouring at ${slot > 12 ? slot - 12 : slot} ${slot >= 12 ? 'PM' : 'AM'}`;
+    } else {
+      small.textContent = 'Served on Instagram'; st.textContent = '☕';
+    }
+  });
+}
+
 function votes() {
   document.querySelectorAll<HTMLElement>('[data-vote]').forEach((group) => {
     const out = group.parentElement!.querySelector<HTMLElement>('[data-voted]');
@@ -120,5 +154,5 @@ function activeChip() {
 
 export function initSite() {
   activeChip();
-  countdown(); marquees(); reveal(); relativeTimes(); votes(); contactForm(); share();
+  countdown(); marquees(); reveal(); relativeTimes(); agoLabels(); todayCups(); votes(); contactForm(); share();
 }
