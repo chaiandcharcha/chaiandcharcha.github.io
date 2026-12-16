@@ -3,7 +3,7 @@
 The website for the Instagram news page [@chaiandcharcha.news](https://www.instagram.com/chaiandcharcha.news/).
 Built with [Astro](https://astro.build). Every story is a small Markdown file, and the site is plain static HTML, so it can be hosted for free on GitHub Pages.
 
-> **Live at:** https://hadiaman-svg.github.io/chaiandcharcha/
+> **Live at:** https://chaiandcharcha.github.io/
 
 ---
 
