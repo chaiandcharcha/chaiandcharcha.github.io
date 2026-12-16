@@ -98,16 +98,26 @@ nav.sections a[aria-current]{background:var(--orange);color:var(--ink);border-co
 /* ---------- story circles ---------- */
 .desk-stories{padding:30px 0 0}
 .ds-label{display:block;font:800 11.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.ds-row{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:4px 2px 6px}
+.ds-row{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;padding:8px 6px 10px}
 .ds-row::-webkit-scrollbar{display:none}
-.ds{display:flex;flex-direction:column;align-items:center;gap:8px;flex-shrink:0;width:84px}
-.ds .ring{width:80px;height:80px;border-radius:50%;padding:4px;background:#D9CBB8;display:block;transition:transform .2s}
-.ds.new .ring{background:conic-gradient(var(--orange),var(--turmeric),var(--terra),var(--orange))}
-.ds .ring img,.ds .ds-ic{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--milk);display:grid;place-items:center;background:var(--white);font-size:28px}
-.ds:hover .ring{transform:scale(1.07) rotate(-4deg)}
-.ds b{font:700 12.5px/1.2 var(--sans);text-align:center}
-.ds-ink .ring{background:var(--ink)}
-@media (max-width:640px){.desk-stories{padding:18px 0 0}.ds-row{gap:14px;margin:0 -16px;padding:4px 16px 6px}.ds{width:70px}.ds .ring{width:68px;height:68px;padding:3px}.ds-label{display:none}}
+.ds{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;width:92px;padding-top:6px}
+.ds .ring{position:relative;width:84px;height:84px;border-radius:50%;padding:4px;background:#D9CBB8;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);display:block;isolation:isolate;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+/* fresh desks get a spinning chai-coloured ring */
+.ds.new .ring{background:none}
+.ds.new .ring::before{content:"";position:absolute;inset:0;border-radius:50%;z-index:-1;background:conic-gradient(var(--orange),var(--turmeric),var(--terra),var(--marker),var(--orange));animation:spin 4s linear infinite}
+.ds .ring img,.ds .ds-ic{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--milk);display:grid;place-items:center;background:var(--white);font-size:30px;transition:transform .4s}
+.ds-badge{position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--white);border:2px solid var(--ink);display:grid;place-items:center;font-size:15px;line-height:1;box-shadow:2px 2px 0 var(--ink)}
+.ds-new{position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-6deg);background:var(--ink);color:var(--turmeric);font:800 9.5px/1 var(--sans);letter-spacing:.12em;padding:4px 7px;border-radius:999px;border:2px solid var(--milk)}
+.ds:hover .ring{transform:translate(-2px,-3px) rotate(-5deg);box-shadow:5px 6px 0 var(--ink)}
+.ds:hover .ring img{transform:scale(1.08)}
+.ds b{font:800 13px/1.2 var(--sans);text-align:center;padding:4px 9px;border-radius:999px;transition:background .2s}
+.ds:hover b{background:var(--marker)}
+.ds-charcha .ring{background:var(--turmeric)}
+.ds-all .ring{background:var(--orange)}
+.ds-ink .ds-ic{background:var(--milk)}
+.ds-charcha:hover .ds-ic{animation:wiggle .5s ease-in-out}
+@keyframes wiggle{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+@media (max-width:640px){.desk-stories{padding:14px 0 0}.ds-row{gap:12px;margin:0 -16px;padding:8px 16px 8px}.ds{width:76px;gap:8px}.ds .ring{width:70px;height:70px;padding:3px}.ds-badge{width:25px;height:25px;font-size:12px;right:-5px}.ds b{font-size:12px;padding:3px 6px}.ds-label{display:none}}
 
 /* ---------- hero ---------- */
 .hero{padding:52px 0 64px;position:relative}

@@ -27,11 +27,11 @@ const leadDesk = DESKS[lead.data.desk];
     <div class="ds-row">
       {DESK_ORDER.map((d) => newest[d] && (
         <a class:list={['ds', { new: newest[d]!.data.date.valueOf() >= freshCutoff }]} href={deskUrl(d)}>
-          <span class="ring"><Image src={newest[d]!.data.cover} alt="" width={160} height={160} /></span><b>{DESKS[d].name}</b>
+          <span class="ring"><Image src={newest[d]!.data.cover} alt="" width={180} height={180} /><span class="ds-badge" aria-hidden="true">{DESKS[d].emoji}</span>{newest[d]!.data.date.valueOf() >= freshCutoff && <span class="ds-new">NEW</span>}</span><b>{DESKS[d].name}</b>
         </a>
       ))}
-      <a class="ds ds-ink" href="#charcha"><span class="ring"><span class="ds-ic">💬</span></span><b>Charcha</b></a>
-      <a class="ds ds-ink" href={url('/stories/')}><span class="ring"><span class="ds-ic">🗂️</span></span><b>All stories</b></a>
+      <a class="ds ds-ink ds-charcha" href="#charcha"><span class="ring"><span class="ds-ic">💬</span></span><b>Charcha</b></a>
+      <a class="ds ds-ink ds-all" href={url('/stories/')}><span class="ring"><span class="ds-ic">🗂️</span></span><b>All stories</b></a>
     </div>
   </div></section>
 
