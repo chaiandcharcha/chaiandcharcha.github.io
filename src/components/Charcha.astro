@@ -1,0 +1,25 @@
+---
+import { SITE } from '../lib/site';
+
+interface Props { question: string; answers?: string[]; instagram?: string; id?: string; title?: string }
+const { question, answers, instagram = SITE.instagram, id, title = "Today's charcha" } = Astro.props;
+---
+<div class="panel charcha" id={id}>
+  <span class="kicker">{title}</span>
+  <div class="chat">
+    <span class="msg-from">Chai &amp; Charcha asks:</span>
+    <div class="msg">{question}</div>
+    <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
+  </div>
+  {answers && answers.length > 0 ? (
+    <>
+      <div class="vote" role="group" aria-label="Pick your answer" data-vote={instagram}>
+        {answers.map((a) => <button type="button" aria-pressed="false">{a}</button>)}
+      </div>
+      <p class="voted" data-voted>Pick one, then tell us why in the comments.</p>
+    </>
+  ) : (
+    <p class="voted">Every story ends with a question. The best answers are in our comments.</p>
+  )}
+  <a class="btn" href={instagram} target="_blank" rel="noopener">Join the charcha on Instagram →</a>
+</div>

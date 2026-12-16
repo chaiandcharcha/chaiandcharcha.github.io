@@ -1,0 +1,46 @@
+---
+import { SITE } from '../lib/site';
+interface Props { heading?: 'h1' | 'h2' }
+const { heading = 'h2' } = Astro.props;
+const H = heading;
+---
+<section class="contact" id="contact"><div class="wrap cgrid">
+  <div class="reveal">
+    <span class="kicker">Talk to the newsroom</span>
+    <H class="pop" style="font-size:clamp(36px,4.6vw,60px);line-height:.95;margin:14px 0 16px">Got a tip? Spotted a mistake? <span class="mk">Pull up a chair.</span></H>
+    <p class="lead">News tips, corrections, ideas, collaborations or ads: the desk reads every message.</p>
+    <div class="ways">
+      <a class="way" href={SITE.instagramDM} target="_blank" rel="noopener"><span class="ic" style="background:var(--orange)">📸</span><span><b>DM us on Instagram</b><span>{SITE.instagramHandle} · fastest reply</span></span><span class="go" aria-hidden="true">→</span></a>
+      <a class="way" href={SITE.messenger} target="_blank" rel="noopener"><span class="ic" style="background:var(--fb)">💬</span><span><b>Message us on Facebook</b><span>Opens Messenger with our page</span></span><span class="go" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <form class="form reveal" data-contact data-ig={SITE.instagramDM} data-fb={SITE.messenger} novalidate>
+    <span class="pin">Takes 1 minute ☕</span>
+    <h3>Send a message</h3>
+    <p>Fill this in and choose Instagram or Facebook. We copy your message, open our chat, and you just paste and send.</p>
+    <fieldset class="reasons">
+      <legend>What's it about?</legend>
+      <input type="radio" name="reason" id="r1" value="News tip" checked><label for="r1">📰 News tip</label>
+      <input type="radio" name="reason" id="r2" value="Correction"><label for="r2">✏️ Correction</label>
+      <input type="radio" name="reason" id="r3" value="Feedback"><label for="r3">💬 Feedback</label>
+      <input type="radio" name="reason" id="r4" value="Collaboration or ads"><label for="r4">🤝 Collab / ads</label>
+    </fieldset>
+    <div class="row2">
+      <div class="field"><label for="cname">Your name *</label><input id="cname" name="name" autocomplete="name" placeholder="Aarav Menon"></div>
+      <div class="field"><label for="cplace">City / country</label><input id="cplace" name="place" autocomplete="address-level2" placeholder="Kochi, Dubai…"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label for="cmail">Email</label><input id="cmail" name="email" type="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="cphone">Phone / WhatsApp</label><input id="cphone" name="phone" type="tel" autocomplete="tel" placeholder="+91 …"></div>
+    </div>
+    <div class="field"><label for="cig">Instagram or Facebook name</label><input id="cig" name="social" placeholder="@yourhandle"></div>
+    <div class="field"><label for="cmsg">Your message *</label><textarea id="cmsg" name="message" placeholder="Tell us what you saw, heard or think…"></textarea></div>
+    <p class="err" data-err role="alert"></p>
+    <div class="send2">
+      <button class="btn" type="submit" data-via="ig">📸 Send via Instagram</button>
+      <button class="btn fb" type="submit" data-via="fb">💬 Send via Facebook</button>
+    </div>
+    <p class="done" data-done role="status" hidden>✅ Message copied! Our chat is opening in a new tab. Just <b>paste</b> it and press send.</p>
+    <p class="fnote">Nothing is stored on this website. Your details go only to us, in the chat you choose.</p>
+  </form>
+</div></section>

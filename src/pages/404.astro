@@ -1,0 +1,12 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { url } from '../lib/site';
+---
+<Layout title="This cup is empty" ticker={false}>
+  <header class="phead" style="margin-bottom:0;border-bottom:0;min-height:60vh;display:grid;align-items:center"><div class="wrap">
+    <span class="ic" aria-hidden="true">🫗</span>
+    <h1>This cup is <span class="mk in">empty</span></h1>
+    <p>The page you're looking for isn't here. Maybe it moved, or maybe it was never brewed.</p>
+    <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href={url('/')}>Back to the front page →</a><a class="btn alt" href={url('/stories/')}>All stories</a></p>
+  </div></header>
+</Layout>

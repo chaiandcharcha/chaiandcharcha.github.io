@@ -1,0 +1,142 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import StoryCard from '../components/StoryCard.astro';
+import Charcha from '../components/Charcha.astro';
+import ContactSection from '../components/ContactSection.astro';
+import { SITE, DESKS, DESK_ORDER, getStories, storyUrl, deskUrl, url, markTitle, fmtLong, type DeskKey } from '../lib/site';
+
+const stories = await getStories();
+const [lead, ...rest] = stories;
+const cups = rest.slice(0, 4);
+const factStory = stories.find((s) => s.data.fact);
+
+// newest story per desk, for the story circles
+const newest = Object.fromEntries(DESK_ORDER.map((d) => [d, stories.find((s) => s.data.desk === d)])) as Record<DeskKey, (typeof stories)[number] | undefined>;
+const freshCutoff = lead.data.date.valueOf() - 48 * 3600e3;
+
+// one big number from each of the next stories
+const numbers = rest.slice(0, 12).filter((s) => s.data.stats[0]).slice(0, 4);
+const og = await getImage({ src: lead.data.cover, width: 1200, format: 'jpeg' });
+const leadDesk = DESKS[lead.data.desk];
+---
+<Layout active="home" image={og.src}>
+  <!-- desk story circles -->
+  <section class="desk-stories" aria-label="On the desks today"><div class="wrap">
+    <span class="ds-label">On the desks today</span>
+    <div class="ds-row">
+      {DESK_ORDER.map((d) => newest[d] && (
+        <a class:list={['ds', { new: newest[d]!.data.date.valueOf() >= freshCutoff }]} href={deskUrl(d)}>
+          <span class="ring"><Image src={newest[d]!.data.cover} alt="" width={160} height={160} /></span><b>{DESKS[d].name}</b>
+        </a>
+      ))}
+      <a class="ds ds-ink" href="#charcha"><span class="ring"><span class="ds-ic">💬</span></span><b>Charcha</b></a>
+      <a class="ds ds-ink" href={url('/stories/')}><span class="ring"><span class="ds-ic">🗂️</span></span><b>All stories</b></a>
+    </div>
+  </div></section>
+
+  <!-- lead story -->
+  <section class="hero"><div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="kicker">{leadDesk.name} · Lead story</span>
+      <h1><a href={storyUrl(lead)} set:html={markTitle(lead.data.title, lead.data.highlight)} /></h1>
+      <p class="dek">{lead.data.dek}</p>
+      <div class="byline">
+        <span class="desk" aria-hidden="true">{leadDesk.initials}</span>
+        <p><b>{leadDesk.desk}</b> · <time datetime={lead.data.date.toISOString()} data-rel>{fmtLong(lead.data.date)}</time><br><span class="check">✓ Source-checked</span> · ☕ 1 cup read</p>
+      </div>
+      {lead.data.stats.length > 0 && (
+        <div class="stats">{lead.data.stats.map((s) => <div class="stat"><b>{s.value}</b><span>{s.label}</span></div>)}</div>
+      )}
+      <div class="ctas"><a class="btn" href={storyUrl(lead)}>Pour me the story →</a><a class="btn alt" href="#charcha">Join the charcha 💬</a></div>
+    </div>
+    <div class="hero-media reveal">
+      <a class="frame" href={storyUrl(lead)} aria-label={lead.data.title}>
+        <span class="tape-pc l"></span><span class="tape-pc r"></span>
+        <div class="ph"><Image src={lead.data.cover} alt={lead.data.coverAlt} widths={[480, 800, 1200]} sizes="(max-width: 900px) 100vw, 560px" loading="eager" fetchpriority="high" /></div>
+        <figcaption>{lead.data.credit}</figcaption>
+      </a>
+      <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="58" fill="#FFC23D" stroke="#171010" stroke-width="2.5"/>
+        <g class="ring"><defs><path id="badge-c" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+        <text><textPath href="#badge-c">FRESH · SOURCED · SERVED HOT · </textPath></text></g>
+        <path d="M48 52h24l-2.6 24H50.6z" fill="#B8682F" stroke="#171010" stroke-width="2.2" stroke-linejoin="round"/>
+        <path d="M48.5 57h23" stroke="#F6D7B0" stroke-width="2.6"/>
+        <path d="M55 46c-2-2 2-4 0-6M62 46c-2-2 2-4 0-6" stroke="#171010" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      </svg>
+      <span class="hot">Just poured ☕</span>
+    </div>
+  </div></section>
+
+  <div class="tape alt" aria-hidden="true"><div class="run" data-loop>
+    <span class="it">3 cups a day</span><span class="it">Sources named on every story</span><span class="it">0 boring headlines</span><span class="it">Photos always credited</span><span class="it">A question in every story</span>
+  </div></div>
+
+  <!-- today's cups -->
+  <section class="cups"><div class="wrap">
+    <div class="shead reveal"><div><h2>Today's <span class="mk">cups</span></h2><p>Short, sourced and done before your chai goes cold.</p></div><a class="more" href={url('/stories/')}>All stories →</a></div>
+    <div class="grid swipe">
+      {cups.map((s, i) => <StoryCard story={s} big={i === 0} />)}
+      {factStory && (
+        <a class="card text" href={storyUrl(factStory)}>
+          <div class="body"><span class="q">🤔 Did you know?</span><h3>{factStory.data.fact}</h3><div class="meta"><b>{DESKS[factStory.data.desk].desk}</b>· Read the story →</div></div>
+        </a>
+      )}
+    </div>
+  </div></section>
+
+  <div class="bigmarq" aria-label="Desks"><div class="run" data-loop>
+    {DESK_ORDER.map((d) => <><a href={deskUrl(d)}>{DESKS[d].name}</a><span aria-hidden="true">✦</span></>)}
+  </div></div>
+
+  <!-- numbers -->
+  <section class="numbers"><div class="wrap">
+    <div class="shead reveal"><div><h2>The week in <span class="mk">numbers</span></h2><p>Guess the story behind each one, then tap to check.</p></div><a class="more" href={url('/stories/')}>See them all →</a></div>
+    <div class="reveal"><div class="nrow">
+      {numbers.map((s) => (
+        <a class="nc" href={storyUrl(s)}><b>{s.data.stats[0].value}</b><span>{s.data.stats[0].label} · {s.data.title}</span><small>{DESKS[s.data.desk].name} <i aria-hidden="true">→</i></small></a>
+      ))}
+    </div></div>
+  </div></section>
+
+  <!-- kettle + charcha -->
+  <section class="wrap duo">
+    <div class="panel kettle reveal" id="kettle">
+      <span class="kicker">The kettle's on</span>
+      <h3>Next cup is brewing. Any guesses?</h3>
+      <p>Three fresh cups a day: news in the morning, an explainer at lunch, sport in the evening.</p>
+      <div class="clock" aria-live="off"><div><b data-h>--</b><small>hrs</small></div><div><b data-m>--</b><small>min</small></div><div><b data-s>--</b><small>sec</small></div></div>
+      <div class="slots">{SITE.slots.map((s) => <span data-slot={s.h}>{s.label}</span>)}</div>
+      <svg class="glass" viewBox="0 0 64 64" aria-hidden="true"><g class="steam" fill="none" stroke="#FFF4E4" stroke-width="2.2" stroke-linecap="round"><path d="M24 22c-3-3 3-6 0-9s2-6 0-8"/><path d="M31 22c-3-3 3-6 0-9s2-6 0-8"/></g><path d="M15 26h28l-3.2 31H18.2z" fill="#B8682F" stroke="#171010" stroke-width="2.4" stroke-linejoin="round"/><path d="M15.6 32h26.8" stroke="#F6D7B0" stroke-width="3"/></svg>
+      <a class="btn alt" href={SITE.instagram} target="_blank" rel="noopener" style="margin-top:24px">Get it first on Instagram →</a>
+    </div>
+    <div class="reveal">
+      {lead.data.charcha && <Charcha id="charcha" question={lead.data.charcha} answers={lead.data.answers} instagram={lead.data.instagram} />}
+    </div>
+  </section>
+
+  <!-- every desk -->
+  <section class="alldesks"><div class="wrap">
+    <div class="shead reveal"><div><h2>Fresh from <span class="mk">every desk</span></h2><p>The latest three from each desk.</p></div></div>
+    <div class="dgrid reveal">
+      {DESK_ORDER.map((d) => (
+        <div class="dcol">
+          <h3><span aria-hidden="true">{DESKS[d].emoji}</span> {DESKS[d].name}</h3>
+          <ol>{stories.filter((s) => s.data.desk === d).slice(0, 3).map((s) => <li><a href={storyUrl(s)}>{s.data.title}</a></li>)}</ol>
+          <a class="more" href={deskUrl(d)}>More {DESKS[d].name} →</a>
+        </div>
+      ))}
+    </div>
+  </div></section>
+
+  <!-- newsroom -->
+  <section class="board" id="desks"><div class="wrap">
+    <div class="shead reveal"><div><h2>Meet the <span class="mk">desks</span></h2><p>Every story is filed by a desk, checked against its sources, and only then served.</p></div><a class="more" href={url('/about/#how-we-check')}>How we work →</a></div>
+    <div class="desks reveal">
+      {DESK_ORDER.map((d) => <a class="note" href={deskUrl(d)}><span class="ic">{DESKS[d].emoji}</span><b>{DESKS[d].desk}</b><span>{DESKS[d].blurb}</span><small>{DESKS[d].slot}</small></a>)}
+    </div>
+    <div class="promise reveal"><span>✓ Every number from a source we name</span><span>📷 Every photo credited</span><span>⚖️ Politics kept neutral</span><span>✏️ Mistakes corrected openly</span></div>
+  </div></section>
+
+  <ContactSection />
+</Layout>

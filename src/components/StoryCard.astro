@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { DESKS, storyUrl, markTitle, fmtDate, type Story } from '../lib/site';
+
+interface Props { story: Story; big?: boolean; eager?: boolean }
+const { story, big = false, eager = false } = Astro.props;
+const d = story.data;
+const desk = DESKS[d.desk];
+---
+<a class:list={['card', { big }]} href={storyUrl(story)}>
+  <div class="ph">
+    <Image src={d.cover} alt={d.coverAlt} widths={big ? [480, 800, 1100] : [400, 640]} sizes={big ? '(max-width: 1000px) 100vw, 520px' : '(max-width: 640px) 80vw, (max-width: 1000px) 50vw, 380px'} loading={eager ? 'eager' : 'lazy'} />
+    <span class={`tag t-${d.desk}`}>{desk.emoji} {desk.name}</span>
+  </div>
+  <div class="body">
+    {d.stats[0] && <span class="num">{d.stats[0].value} · {d.stats[0].label}</span>}
+    <h3 set:html={markTitle(d.title, d.highlight)} />
+    <div class="meta"><b>{desk.desk}</b>· <time datetime={d.date.toISOString()}>{fmtDate(d.date)}</time></div>
+  </div>
+</a>

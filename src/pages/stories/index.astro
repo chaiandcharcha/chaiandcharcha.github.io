@@ -1,0 +1,30 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { DESKS, DESK_ORDER, getStories, deskUrl, fmtDate } from '../../lib/site';
+
+const stories = await getStories();
+// group by day (Bahrain time)
+const days = new Map<string, typeof stories>();
+for (const s of stories) {
+  const k = fmtDate(s.data.date, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  if (!days.has(k)) days.set(k, []);
+  days.get(k)!.push(s);
+}
+---
+<Layout title="All stories" description="Every Chai & Charcha story, newest first." active="stories">
+  <header class="phead"><div class="wrap">
+    <span class="ic" aria-hidden="true">🗂️</span>
+    <h1>Every <span class="mk in">cup</span> we've poured</h1>
+    <p>{stories.length} stories so far, newest first. Pick a desk to narrow it down.</p>
+    <nav class="tabs" aria-label="Desks">{DESK_ORDER.map((d) => <a href={deskUrl(d)}>{DESKS[d].emoji} {DESKS[d].name}</a>)}</nav>
+  </div></header>
+  <div class="wrap section-gap">
+    {[...days].map(([day, list], i) => (
+      <section class="day">
+        <h2>{day}</h2>
+        <div class="list-grid">{list.map((s, j) => <StoryCard story={s} eager={i === 0 && j < 3} />)}</div>
+      </section>
+    ))}
+  </div>
+</Layout>

@@ -1,0 +1,28 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { DESKS, DESK_ORDER, getStories, deskUrl, type DeskKey, type Story } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getStories();
+  return DESK_ORDER.map((desk) => ({ params: { desk }, props: { desk, stories: all.filter((s) => s.data.desk === desk) } }));
+}
+interface Props { desk: DeskKey; stories: Story[] }
+const { desk, stories } = Astro.props;
+const info = DESKS[desk];
+---
+<Layout title={info.desk} description={`${info.blurb} Short, sourced stories from the Chai & Charcha ${info.desk}.`} active={desk}>
+  <header class="phead"><div class="wrap">
+    <span class="ic" aria-hidden="true">{info.emoji}</span>
+    <h1>The <span class="mk in">{info.desk}</span></h1>
+    <p>{info.blurb} Served as the {info.slot.toLowerCase()}. {stories.length} {stories.length === 1 ? 'story' : 'stories'} so far.</p>
+    <nav class="tabs" aria-label="Desks">
+      {DESK_ORDER.map((d) => <a href={deskUrl(d)} aria-current={d === desk ? 'page' : undefined}>{DESKS[d].emoji} {DESKS[d].name}</a>)}
+    </nav>
+  </div></header>
+  <div class="wrap section-gap">
+    {stories.length > 0
+      ? <div class="list-grid">{stories.map((s, i) => <StoryCard story={s} eager={i < 3} />)}</div>
+      : <p class="dek">The kettle is on. The first story from this desk is coming soon.</p>}
+  </div>
+</Layout>

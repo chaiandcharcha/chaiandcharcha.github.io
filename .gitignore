@@ -1,0 +1,20 @@
+# build output and dependencies
+dist/
+.astro/
+node_modules/
+
+# local-only tools and design drafts (never part of the public site)
+preview/
+scripts/import_posts.py
+.claude/
+
+# never commit secrets or posting tools
+.secrets/
+*.token
+*token*.txt
+.env
+.env.*
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,119 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { SITE, DESKS, DESK_ORDER, url, getStories, storyUrl, type DeskKey } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;          // absolute or site-relative social image
+  active?: DeskKey | 'home' | 'contact' | 'stories' | 'about';
+  article?: { published: Date; section: string };
+  ticker?: boolean;
+}
+const { title, description = SITE.description, image, active, article, ticker = true } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = image ? new URL(image, Astro.site) : new URL(url('/og.png'), Astro.site);
+const latest = (await getStories()).slice(0, 8);
+const nav = [{ key: 'home', label: 'Top', href: url('/') }, ...DESK_ORDER.map((d) => ({ key: d, label: DESKS[d].name, href: url(`/desk/${d}/`) })), { key: 'contact', label: 'Contact', href: url('/contact/') }];
+---
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')}>
+  <meta name="theme-color" content="#171010">
+  <meta property="og:site_name" content={SITE.name}>
+  <meta property="og:title" content={title || SITE.name}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content={article ? 'article' : 'website'}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={ogImage}>
+  <meta name="twitter:card" content="summary_large_image">
+  {article && <meta property="article:published_time" content={article.published.toISOString()}>}
+  {article && <meta property="article:section" content={article.section}>}
+  <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="topbar"><div class="wrap">
+    <span class="ed"><b data-edition>Today's edition</b><span data-today></span></span>
+    <span class="count"><span class="dot-live"></span>Next cup in <b data-count>--:--:--</b></span>
+  </div></div>
+
+  <header class="mast">
+    <div class="wrap">
+      <a class="logo" href={url('/')} aria-label="Chai & Charcha home">
+        <Logo />
+        <span class="wordmark">Chai <i>&amp;</i> Charcha<small>INDIA &amp; WORLD NEWS</small></span>
+      </a>
+      <nav class="sections" aria-label="Sections">
+        {nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+      </nav>
+    </div>
+    <nav class="chips-nav" aria-label="Sections">
+      {nav.map((n) => <a href={n.href} aria-current={active === n.key ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+  </header>
+
+  {ticker && (
+    <div class="tape" aria-label="Latest headlines"><div class="run" data-loop>
+      {latest.map((s, i) => <a href={storyUrl(s)}>{i === 0 && <span class="lbl">FRESH</span>}{s.data.title}</a>)}
+    </div></div>
+  )}
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="site"><div class="wrap">
+    <div class="fhead">
+      <div class="big">Your daily cup<br>of <em>news.</em></div>
+      <a class="btn alt" href={SITE.instagram} target="_blank" rel="noopener">Follow {SITE.instagramHandle}</a>
+    </div>
+    <div class="fgrid">
+      <div>
+        <span class="wordmark">Chai <i>&amp;</i> Charcha<small>INDIA &amp; WORLD NEWS</small></span>
+        <p style="margin-top:16px;max-width:34ch">India and the world, served hot with a side of charcha. Every number checked against the sources we name.</p>
+      </div>
+      <div><h4>Desks</h4><ul>{DESK_ORDER.map((d) => <li><a href={url(`/desk/${d}/`)}>{DESKS[d].name}</a></li>)}</ul></div>
+      <div><h4>The newsroom</h4><ul>
+        <li><a href={url('/stories/')}>All stories</a></li>
+        <li><a href={url('/about/')}>About us</a></li>
+        <li><a href={url('/about/#how-we-check')}>How we check facts</a></li>
+        <li><a href={url('/contact/')}>Contact &amp; tips</a></li>
+      </ul></div>
+      <div><h4>Follow</h4><ul>
+        <li><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={url('/rss.xml')}>RSS feed</a></li>
+      </ul></div>
+    </div>
+    <div class="fbottom"><span>© {new Date().getFullYear()} Chai &amp; Charcha · Photos from Wikimedia Commons, credited on each story</span><span>Made with too much chai ☕</span></div>
+  </div></footer>
+
+  <nav class="appbar" aria-label="Quick menu">
+    <a href={url('/')} aria-current={active === 'home' ? 'page' : undefined}><i>🏠</i>Home</a>
+    <a href={url('/stories/')} aria-current={active === 'stories' ? 'page' : undefined}><i>🗂️</i>Stories</a>
+    <a class="cup" href={url('/#kettle')} aria-label="Time until the next story"><span>☕</span><b data-count-short>--:--</b></a>
+    <a href={url('/#charcha')}><i>💬</i>Charcha</a>
+    <a href={url('/contact/')} aria-current={active === 'contact' ? 'page' : undefined}><i>✉️</i>Contact</a>
+  </nav>
+
+  <script>
+    import { initSite } from '../lib/client';
+    initSite();
+  </script>
+</body>
+</html>
