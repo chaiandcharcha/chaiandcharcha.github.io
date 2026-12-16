@@ -31,7 +31,6 @@ const nav = [{ key: 'home', label: 'Top', href: url('/') }, ...DESK_ORDER.map((d
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
   <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml">
-  <link rel="alternate" type="application/rss+xml" title={SITE.name} href={url('/rss.xml')}>
   <meta name="theme-color" content="#171010">
   <meta property="og:site_name" content={SITE.name}>
   <meta property="og:title" content={title || SITE.name}>
@@ -97,7 +96,6 @@ const nav = [{ key: 'home', label: 'Top', href: url('/') }, ...DESK_ORDER.map((d
       <div><h4>Follow</h4><ul>
         <li><a href={SITE.instagram} target="_blank" rel="noopener">Instagram</a></li>
         <li><a href={SITE.facebook} target="_blank" rel="noopener">Facebook</a></li>
-        <li><a href={url('/rss.xml')}>RSS feed</a></li>
       </ul></div>
     </div>
     <div class="fbottom"><span>© {new Date().getFullYear()} Chai &amp; Charcha · Photos from Wikimedia Commons, credited on each story</span><span>Made with too much chai ☕</span></div>
