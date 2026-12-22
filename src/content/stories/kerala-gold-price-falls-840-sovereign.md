@@ -8,12 +8,12 @@ cover: ../../assets/covers/kerala-gold-price-falls-840-sovereign.jpg
 coverAlt: "Gold bangles with intricate patterns in a jewellery display"
 credit: "Representational image · A S M Jobaer / CC BY-SA 4.0"
 stats:
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
+  - value: "Rs 92,320"
+    label: "22 carat sovereign, 22 Dec"
+  - value: "Rs 4,480"
+    label: "below December's high"
+  - value: "40 g / 20 g"
+    label: "duty-free jewellery, women / others"
 charcha: "Would you buy gold now, or wait?"
 answers:
   - "Buy now"
