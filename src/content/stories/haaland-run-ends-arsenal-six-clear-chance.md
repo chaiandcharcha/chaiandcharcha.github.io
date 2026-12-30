@@ -8,12 +8,12 @@ cover: ../../assets/covers/haaland-run-ends-arsenal-six-clear-chance.jpg
 coverAlt: "Erling Haaland playing for Norway"
 credit: "Norway v Denmark, file photo · Jahrenvisuals / CC BY 4.0"
 stats:
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
+  - value: "7"
+    label: "match scoring run ends"
+  - value: "0-0"
+    label: "Man City at Everton"
+  - value: "38-35"
+    label: "Arsenal v City points"
 charcha: "Will Arsenal take the chance, or will Fulham spoil the night?"
 answers:
   - "Arsenal will go six clear"
