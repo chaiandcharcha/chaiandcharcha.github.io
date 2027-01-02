@@ -8,12 +8,12 @@ cover: ../../assets/covers/india-car-market-record-2026.jpg
 coverAlt: "A dark green Tata Nexon EV parked on open ground"
 credit: "Tata Nexon EV, file photo · DriveSpark / CC BY 3.0"
 stats:
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
-  - value: "value"
-    label: "label"
+  - value: "53.74 lakh"
+    label: "passenger vehicles registered"
+  - value: "3.70 lakh"
+    label: "electric cars"
+  - value: "40.2%"
+    label: "Maruti Suzuki share"
 charcha: "Would your next car be electric?"
 answers:
   - "Yes, electric"
